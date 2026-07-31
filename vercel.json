@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/(.*)",
+      "destination": "https://gameriko.my.canva.site/haha",
+      "permanent": true
+    }
+  ]
+}
