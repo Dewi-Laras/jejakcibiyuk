@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Peta Hijau - Desa Cibiyuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+<style>
+  :root{
+    --cream:#F2EEDF; --cream-2:#EAE4CE; --forest:#2B4734; --forest-dk:#1C3024;
+    --terracotta:#A15A34; --gold:#C89B3C; --ink:#21281D; --white:#FBFAF4; --radius:14px; --maxw:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--cream-2); color:var(--ink); font-family:'Work Sans', sans-serif;}
+  h1,h2,h3{font-family:'Fraunces', serif; color:var(--forest-dk);}
+  .eyebrow{font-family:'JetBrains Mono', monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--terracotta); font-weight:500;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  a{color:inherit; text-decoration:none;}
+
+  /* NAV */
+  header.nav{position:sticky; top:0; z-index:50; background:rgba(242,238,223,.92); backdrop-filter:blur(8px); border-bottom:1px solid rgba(43,71,52,.14);}
+  .nav-inner{max-width:var(--maxw); margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; color:var(--forest-dk);}
+  .brand-mark {
+  width: 38px;   /* Diubah dari 52px ke 38px agar lebih proporsional */
+  height: 38px;  /* Diubah dari 52px ke 38px */
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(43, 71, 52, .15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1); /* Diubah dari scale(1.35) ke scale(1) agar gambar tidak terlalu ter-zoom */
+}
+  nav.links{display:flex; gap:28px; font-size:.92rem; font-weight:500;}
+  nav.links a{position:relative; padding:4px 0; color:var(--ink); opacity:.8; transition:opacity .2s;}
+  nav.links a:hover, nav.links a.active{opacity:1; font-weight:600;}
+  nav.links a::after{content:''; position:absolute; left:0; bottom:-2px; height:2px; width:0%; background:var(--terracotta); transition:width .25s ease;}
+  nav.links a:hover::after, nav.links a.active::after{width:100%;}
+
+  /* MAIN CONTENT */
+  section{padding:60px 0 80px;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem); margin-top:8px;}
+  .section-head p{color:#4b5445; margin-top:12px; font-size:1rem;}
+
+  .peta-layout{display:grid; grid-template-columns:.9fr 1.4fr; gap:26px; align-items:start;}
+  #peta-map{width:100%; height:420px; border-radius:var(--radius); border:1px solid rgba(43,71,52,.15); z-index:0;}
+  .legend{display:flex; flex-direction:column; gap:10px; margin-top:18px;}
+  .legend-item{display:flex; align-items:center; gap:10px; font-size:.88rem; color:#4b5445;}
+  .legend-swatch{width:16px; height:16px; border-radius:4px; flex-shrink:0;}
+  .peta-note{background:var(--white); border-left:3px solid var(--gold); border-radius:8px; padding:16px 18px; font-size:.88rem; color:#4b5445; margin-top:20px;}
+
+  /* FOOTER */
+  footer{background:var(--forest-dk); color:var(--cream); padding:52px 0 28px; margin-top:40px;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:36px; padding-bottom:32px; border-bottom:1px solid rgba(242,238,223,.15);}
+  footer h4{color:var(--cream); font-family:'Fraunces',serif; font-size:1.1rem; margin-bottom:12px;}
+  footer p, footer a, footer li{color:rgba(242,238,223,.72); font-size:.9rem;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:8px;}
+  .footer-bottom{padding-top:20px; display:flex; justify-content:space-between; font-size:.78rem; color:rgba(242,238,223,.5);}
+
+  @media (max-width:880px){
+    .peta-layout{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark"><img src="logo cibiyuk.png" alt="Logo Desa"></div> Jejak Cibiyuk
+    </a>
+    <nav class="links">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil Desa</a>
+      <a href="sarana.html">Sarana &amp; Prasarana</a>
+      <a href="struktur.html">Struktur Desa</a>
+      <a href="peta.html" class="active">Peta Hijau</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Peta Hijau</span>
+      <h2>Peta Wilayah &amp; Tata Guna Lahan</h2>
+      <p>Peta interaktif hasil pemetaan wilayah desa: batas dusun, lahan pertanian, permukiman, dan area hijau/konservasi.</p>
+    </div>
+
+    <div class="peta-layout">
+      <div>
+        <span class="eyebrow">Legenda</span>
+        <div class="legend" style="margin-top:14px;">
+          <div class="legend-item"><span class="legend-swatch" style="background:#2B4734;"></span>Sawah / Lahan Pertanian</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#C89B3C;"></span>Permukiman Warga</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#6E8C86;"></span>Perkebunan / Kebun Warga</div>
+          <div class="legend-item"><span class="legend-swatch" style="background:#A15A34;"></span>Fasilitas Umum</div>
+        </div>
+        <div class="peta-note">
+          Titik dan batas wilayah pada peta ini masih berupa <b>contoh</b>. Ganti koordinat dan poligon dengan hasil pemetaan lapangan (GPS/KML/Shapefile) tim desa.
+        </div>
+      </div>
+      <div id="peta-map"></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Desa Cibiyuk</h4>
+        <p>Kecamatan [Kecamatan], Kabupaten [Kabupaten], Provinsi [Provinsi].<br>Kode Pos [_____]</p>
+      </div>
+      <div>
+        <h4>Tautan Navigasi</h4>
+        <ul>
+          <li><a href="profil.html">Profil Desa</a></li>
+          <li><a href="sarana.html">Sarana &amp; Prasarana</a></li>
+          <li><a href="struktur.html">Struktur Desa</a></li>
+          <li><a href="peta.html">Peta Hijau</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li>Telepon: [___________]</li>
+          <li>Email: [nama@desa.id]</li>
+          <li>Jam layanan: Senin–Jumat, 08.00–15.00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pemerintah Desa Cibiyuk. Semua hak dilindungi.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+  var map = L.map('peta-map').setView([-7.10, 110.43], 14);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  L.polygon([
+    [-7.095, 110.420], [-7.098, 110.435], [-7.108, 110.432], [-7.106, 110.415]
+  ], {color:'#2B4734', fillOpacity:0.35}).addTo(map).bindPopup('Contoh: Lahan Sawah');
+
+  L.polygon([
+    [-7.108, 110.432], [-7.112, 110.440], [-7.118, 110.430], [-7.113, 110.422]
+  ], {color:'#C89B3C', fillOpacity:0.35}).addTo(map).bindPopup('Contoh: Permukiman');
+
+  L.marker([-7.103, 110.428]).addTo(map).bindPopup('Contoh: Balai Desa');
+</script>
+
+</body>
+</html>

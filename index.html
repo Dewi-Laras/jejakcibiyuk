@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desa Cibiyuk - Beranda</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F2EEDF; --cream-2:#EAE4CE; --forest:#2B4734; --forest-dk:#1C3024;
+    --terracotta:#A15A34; --gold:#C89B3C; --ink:#21281D; --sage:#6E8C86;
+    --white:#FBFAF4; --radius:14px; --maxw:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--cream); color:var(--ink); font-family:'Work Sans', sans-serif; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Fraunces', serif; color:var(--forest-dk); line-height:1.1; font-weight:600;}
+  .eyebrow{font-family:'JetBrains Mono', monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--terracotta); font-weight:500;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  a{color:inherit; text-decoration:none;}
+
+  /* NAV */
+  header.nav{position:sticky; top:0; z-index:50; background:rgba(242,238,223,.92); backdrop-filter:blur(8px); border-bottom:1px solid rgba(43,71,52,.14);}
+  .nav-inner{max-width:var(--maxw); margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; color:var(--forest-dk);}
+  .brand-mark {
+  width: 38px;   /* Diubah dari 52px ke 38px agar lebih proporsional */
+  height: 38px;  /* Diubah dari 52px ke 38px */
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(43, 71, 52, .15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1); /* Diubah dari scale(1.35) ke scale(1) agar gambar tidak terlalu ter-zoom */
+}
+  nav.links{display:flex; gap:28px; font-size:.92rem; font-weight:500;}
+  nav.links a{position:relative; padding:4px 0; color:var(--ink); opacity:.8; transition:opacity .2s;}
+  nav.links a:hover, nav.links a.active{opacity:1; font-weight:600;}
+  nav.links a::after{content:''; position:absolute; left:0; bottom:-2px; height:2px; width:0%; background:var(--terracotta); transition:width .25s ease;}
+  nav.links a:hover::after, nav.links a.active::after{width:100%;}
+
+  /* HERO */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 96px 0 60px;
+  /* Overlay gelap (rgba 0,0,0, 0.55) di atas gambar sawah.png */
+  background: linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)), url('sawah.png') center/cover no-repeat;
+}
+
+/* Mengubah warna teks di dalam Hero menjadi putih */
+.hero h1 {
+  font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+  margin: 14px 0 20px;
+  max-width: 14ch;
+  color: #FFFFFF; /* Teks judul putih */
+}
+
+.hero p.lede {
+  font-size: 1.08rem;
+  max-width: 46ch;
+  color: #EAE4CE; /* Teks deskripsi agak terang */
+  margin-bottom: 28px;
+}
+
+.hero .eyebrow {
+  color: #F8C180; /* Warna eyebrow dibuat lebih kontras di latar gelap */
+}
+
+/* Penyesuaian tombol outline agar jelas di atas background gelap */
+.btn-ghost {
+  border-color: #FFFFFF;
+  color: #FFFFFF;
+}
+
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.2);
+}
+  .hero-inner{position:relative; z-index:1; max-width:var(--maxw); margin:0 auto; padding:0 28px; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center;}
+  .hero-actions{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{display:inline-flex; align-items:center; gap:8px; padding:13px 24px; border-radius:999px; font-weight:600; font-size:.94rem; border:1.5px solid transparent; cursor:pointer; transition:transform .18s ease, background .2s;}
+  .btn-primary{background:var(--forest); color:var(--white);}
+  .btn-primary:hover{transform:translateY(-2px); background:var(--forest-dk);}
+  .hero-card{background:var(--white); border-radius:var(--radius); padding:26px; box-shadow:0 20px 40px -20px rgba(33,40,29,.25); border:1px solid rgba(43,71,52,.1);}
+  .stat-row{display:flex; justify-content:space-between; padding:12px 0; border-bottom:1px dashed rgba(33,40,29,.14); font-family:'JetBrains Mono', monospace; font-size:.86rem;}
+  .stat-row:last-child{border-bottom:none;}
+  .stat-row b{font-family:'Fraunces',serif; font-size:1.05rem; color:var(--forest-dk);}
+
+  /* FOOTER */
+  footer{background:var(--forest-dk); color:var(--cream); padding:52px 0 28px;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:36px; padding-bottom:32px; border-bottom:1px solid rgba(242,238,223,.15);}
+  footer h4{color:var(--cream); font-family:'Fraunces',serif; font-size:1.1rem; margin-bottom:12px;}
+  footer p, footer a, footer li{color:rgba(242,238,223,.72); font-size:.9rem;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:8px;}
+  .footer-bottom{padding-top:20px; display:flex; justify-content:space-between; font-size:.78rem; color:rgba(242,238,223,.5); flex-wrap:wrap; gap:8px;}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark"><img src="logo cibiyuk.png" alt="Logo Desa"></div> Jejak Cibiyuk
+    </a>
+    <nav class="links">
+      <a href="index.html" class="active">Beranda</a>
+      <a href="profil.html">Profil Desa</a>
+      <a href="sarana.html">Sarana &amp; Prasarana</a>
+      <a href="struktur.html">Struktur Desa</a>
+      <a href="peta.html">Peta Hijau</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Website Resmi Pemerintah Desa</span>
+      <h1>Mengenal Desa Cibiyuk Lebih Dekat</h1>
+      <p class="lede">Portal informasi resmi seputar profil, layanan publik, struktur pemerintahan, dan pemetaan wilayah Desa Cibiyuk.</p>
+      <div class="hero-actions">
+        <a href="profil.html" class="btn btn-primary">Lihat Profil Desa</a>
+        <a href="peta.html" class="btn btn-ghost">Buka Peta Hijau</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <span class="eyebrow">Sekilas Data</span>
+      <div class="stat-row"><span>Jumlah Penduduk</span><b>[____] jiwa</b></div>
+      <div class="stat-row"><span>Jumlah Dusun</span><b>[__] dusun</b></div>
+      <div class="stat-row"><span>Luas Wilayah</span><b>[____] ha</b></div>
+      <div class="stat-row"><span>Kepala Desa</span><b>[Nama Kades]</b></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Desa Cibiyuk</h4>
+        <p>Kecamatan [Kecamatan], Kabupaten [Kabupaten], Provinsi [Provinsi].<br>Kode Pos [_____]</p>
+      </div>
+      <div>
+        <h4>Tautan Navigasi</h4>
+        <ul>
+          <li><a href="profil.html">Profil Desa</a></li>
+          <li><a href="sarana.html">Sarana &amp; Prasarana</a></li>
+          <li><a href="struktur.html">Struktur Desa</a></li>
+          <li><a href="peta.html">Peta Hijau</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li>Telepon: [___________]</li>
+          <li>Email: [nama@desa.id]</li>
+          <li>Jam layanan: Senin–Jumat, 08.00–15.00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pemerintah Desa Cibiyuk. Semua hak dilindungi.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

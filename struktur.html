@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Struktur Desa - Desa Cibiyuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F2EEDF; --forest:#2B4734; --forest-dk:#1C3024;
+    --terracotta:#A15A34; --ink:#21281D; --sage:#6E8C86; --white:#FBFAF4; --radius:14px; --maxw:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--cream); color:var(--ink); font-family:'Work Sans', sans-serif;}
+  h1,h2,h3{font-family:'Fraunces', serif; color:var(--forest-dk);}
+  .eyebrow{font-family:'JetBrains Mono', monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--terracotta); font-weight:500;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  a{color:inherit; text-decoration:none;}
+
+  /* NAV */
+  header.nav{position:sticky; top:0; z-index:50; background:rgba(242,238,223,.92); backdrop-filter:blur(8px); border-bottom:1px solid rgba(43,71,52,.14);}
+  .nav-inner{max-width:var(--maxw); margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; color:var(--forest-dk);}
+  .brand-mark {
+  width: 38px;   /* Diubah dari 52px ke 38px agar lebih proporsional */
+  height: 38px;  /* Diubah dari 52px ke 38px */
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid rgba(43, 71, 52, .15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--white);
+  flex-shrink: 0;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1); /* Diubah dari scale(1.35) ke scale(1) agar gambar tidak terlalu ter-zoom */
+}
+  nav.links{display:flex; gap:28px; font-size:.92rem; font-weight:500;}
+  nav.links a{position:relative; padding:4px 0; color:var(--ink); opacity:.8; transition:opacity .2s;}
+  nav.links a:hover, nav.links a.active{opacity:1; font-weight:600;}
+  nav.links a::after{content:''; position:absolute; left:0; bottom:-2px; height:2px; width:0%; background:var(--terracotta); transition:width .25s ease;}
+  nav.links a:hover::after, nav.links a.active::after{width:100%;}
+
+  /* MAIN CONTENT */
+  section{padding:60px 0 80px;}
+  .section-head{max-width:640px; margin-bottom:44px;}
+  .section-head h2{font-size:clamp(1.7rem,3vw,2.3rem); margin-top:8px;}
+  .section-head p{color:#4b5445; margin-top:12px; font-size:1rem;}
+
+  .org-chart{display:flex; flex-direction:column; align-items:center; gap:6px; padding-top:10px;}
+  .org-node{background:var(--white); border:1.5px solid var(--forest); border-radius:10px; padding:12px 20px; text-align:center; font-size:.9rem; font-weight:600; color:var(--forest-dk); min-width:180px;}
+  .org-node small{display:block; font-weight:400; font-family:'JetBrains Mono',monospace; font-size:.68rem; color:var(--terracotta); margin-top:3px; text-transform:uppercase; letter-spacing:.05em;}
+  .org-line{width:1.5px; height:26px; background:var(--forest); opacity:.4;}
+  .org-row{display:flex; gap:18px; flex-wrap:wrap; justify-content:center;}
+  .org-branch{display:flex; flex-direction:column; align-items:center;}
+  .org-node.small{min-width:150px; font-size:.82rem; padding:10px 16px; border-color:var(--sage);}
+
+  /* FOOTER */
+  footer{background:var(--forest-dk); color:var(--cream); padding:52px 0 28px; margin-top:40px;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:36px; padding-bottom:32px; border-bottom:1px solid rgba(242,238,223,.15);}
+  footer h4{color:var(--cream); font-family:'Fraunces',serif; font-size:1.1rem; margin-bottom:12px;}
+  footer p, footer a, footer li{color:rgba(242,238,223,.72); font-size:.9rem;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:8px;}
+  .footer-bottom{padding-top:20px; display:flex; justify-content:space-between; font-size:.78rem; color:rgba(242,238,223,.5);}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark"><img src="logo cibiyuk.png" alt="Logo Desa"></div> Jejak Cibiyuk
+    </a>
+    <nav class="links">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html">Profil Desa</a>
+      <a href="sarana.html">Sarana &amp; Prasarana</a>
+      <a href="struktur.html" class="active">Struktur Desa</a>
+      <a href="peta.html">Peta Hijau</a>
+    </nav>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Struktur Desa</span>
+      <h2>Susunan Organisasi Pemerintah Desa</h2>
+      <p>Struktur jabatan mulai dari Kepala Desa hingga perangkat di tingkat dusun.</p>
+    </div>
+
+    <div class="org-chart">
+      <div class="org-node">Kepala Desa<small>[Nama Kepala Desa]</small></div>
+      <div class="org-line"></div>
+      <div class="org-node">Sekretaris Desa<small>[Nama]</small></div>
+      <div class="org-line"></div>
+      <div class="org-row">
+        <div class="org-branch"><div class="org-node small">Kaur Keuangan</div></div>
+        <div class="org-branch"><div class="org-node small">Kaur Umum &amp; TU</div></div>
+        <div class="org-branch"><div class="org-node small">Kaur Perencanaan</div></div>
+        <div class="org-branch"><div class="org-node small">Kasi Pemerintahan</div></div>
+        <div class="org-branch"><div class="org-node small">Kasi Kesejahteraan</div></div>
+        <div class="org-branch"><div class="org-node small">Kasi Pelayanan</div></div>
+      </div>
+      <div class="org-line"></div>
+      <div class="org-row">
+        <div class="org-node small">Kepala Dusun 1</div>
+        <div class="org-node small">Kepala Dusun 2</div>
+        <div class="org-node small">Kepala Dusun 3</div>
+      </div>
+      <div class="org-line"></div>
+      <div class="org-row">
+        <div class="org-node small">BPD (Badan Permusyawaratan Desa)</div>
+        <div class="org-node small">LPM / Lembaga Desa Lainnya</div>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:22px; font-size:.85rem; color:#57604c;">Nama, foto, dan jumlah struktur dapat disesuaikan dengan SK perangkat desa yang berlaku.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Desa Cibiyuk</h4>
+        <p>Kecamatan [Kecamatan], Kabupaten [Kabupaten], Provinsi [Provinsi].<br>Kode Pos [_____]</p>
+      </div>
+      <div>
+        <h4>Tautan Navigasi</h4>
+        <ul>
+          <li><a href="profil.html">Profil Desa</a></li>
+          <li><a href="sarana.html">Sarana &amp; Prasarana</a></li>
+          <li><a href="struktur.html">Struktur Desa</a></li>
+          <li><a href="peta.html">Peta Hijau</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li>Telepon: [___________]</li>
+          <li>Email: [nama@desa.id]</li>
+          <li>Jam layanan: Senin–Jumat, 08.00–15.00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pemerintah Desa Cibiyuk. Semua hak dilindungi.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

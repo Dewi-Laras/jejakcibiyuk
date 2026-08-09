@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Desa - Desa Cibiyuk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F2EEDF; --cream-2:#EAE4CE; --forest:#2B4734; --forest-dk:#1C3024;
+    --terracotta:#A15A34; --gold:#C89B3C; --ink:#21281D; --white:#FBFAF4; --radius:16px; --maxw:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--cream); color:var(--ink); font-family:'Work Sans', sans-serif; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3,h4{font-family:'Fraunces', serif; color:var(--forest-dk); line-height:1.2;}
+  .eyebrow{font-family:'JetBrains Mono', monospace; font-size:.75rem; letter-spacing:.14em; text-transform:uppercase; color:var(--terracotta); font-weight:500;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  a{color:inherit; text-decoration:none;}
+
+  /* NAV */
+  header.nav{position:sticky; top:0; z-index:50; background:rgba(242,238,223,.95); backdrop-filter:blur(8px); border-bottom:1px solid rgba(43,71,52,.14);}
+  .nav-inner{max-width:var(--maxw); margin:0 auto; padding:16px 28px; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Fraunces',serif; font-weight:600; font-size:1.15rem; color:var(--forest-dk);}
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 50%; overflow: hidden;
+    border: 1px solid rgba(43, 71, 52, .15); display: flex; align-items: center; justify-content: center;
+    background: var(--white); flex-shrink: 0;
+  }
+  .brand-mark img { width: 100%; height: 100%; object-fit: cover; transform: scale(1); }
+  nav.links{display:flex; gap:28px; font-size:.92rem; font-weight:500;}
+  nav.links a{position:relative; padding:4px 0; color:var(--ink); opacity:.8; transition:opacity .2s;}
+  nav.links a:hover, nav.links a.active{opacity:1; font-weight:600;}
+  nav.links a::after{content:''; position:absolute; left:0; bottom:-2px; height:2px; width:0%; background:var(--terracotta); transition:width .25s ease;}
+  nav.links a:hover::after, nav.links a.active::after{width:100%;}
+
+  /* HERO HEADER WITH OVERLAY */
+  .hero-header {
+    position: relative;
+    padding: 70px 0 60px;
+    background: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.45)), url('sawah.png') center/cover no-repeat;
+    color: #FFFFFF;
+  }
+  .hero-header .eyebrow { color: #F8C180; margin-bottom: 12px; }
+  .hero-header h1 { font-size: clamp(2.2rem, 3.8vw, 3.2rem); color: #FFFFFF; max-width: 22ch; margin-bottom: 16px; font-weight: 700; }
+  .hero-header p { font-size: 1.05rem; max-width: 55ch; color: rgba(255, 255, 255, 0.9); line-height: 1.5; }
+
+  /* SECTION & CARDS */
+  .content-section { padding: 48px 0; }
+  
+  /* Visi & Misi Cards */
+  .visi-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    margin-top: -30px;
+    position: relative;
+    z-index: 2;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    margin-bottom: 24px;
+  }
+  .visi-card h2 { font-size: 2.2rem; margin-bottom: 14px; }
+  .visi-card p { font-size: 0.98rem; color: #4b5445; line-height: 1.6; }
+
+  .misi-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 36px 40px;
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 36px;
+    align-items: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    margin-bottom: 50px;
+  }
+  .misi-img {
+    width: 100%; height: 220px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  .misi-content h2 { font-size: 2.2rem; margin-bottom: 14px; }
+  .misi-content p { font-size: 0.95rem; color: #4b5445; margin-bottom: 20px; line-height: 1.5; }
+  .misi-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .misi-list li { display: flex; align-items: center; gap: 12px; font-size: 0.95rem; font-weight: 500; color: var(--ink); }
+  .misi-list li svg { width: 24px; height: 24px; fill: var(--ink); flex-shrink: 0; }
+
+  /* Kondisi Geografis */
+  .geo-section { margin-bottom: 50px; }
+  .geo-section h2 { font-size: 2.2rem; margin-bottom: 24px; }
+  .geo-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .geo-map-img {
+    width: 100%; height: 280px;
+    border-radius: var(--radius);
+    object-fit: cover;
+  }
+  .geo-text p { font-size: 0.98rem; color: #4b5445; margin-bottom: 20px; line-height: 1.6; }
+  .geo-list { list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #4b5445; font-size: 0.98rem; }
+
+  /* Kelembagaan Desa */
+  .kelembagaan-section { margin-bottom: 50px; }
+  .kelembagaan-section h2 { font-size: 2.2rem; margin-bottom: 24px; }
+  .kelembagaan-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .kelembagaan-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+  }
+  .kelembagaan-card img {
+    width: 100%; height: 180px;
+    object-fit: cover;
+  }
+  .kelembagaan-card-body { padding: 24px; }
+  .kelembagaan-card-body h3 { font-size: 1.8rem; margin-bottom: 12px; }
+  .kelembagaan-card-body p { font-size: 0.9rem; color: #57604c; line-height: 1.5; }
+
+  /* Pemberdayaan UMKM Section */
+  .umkm-wrapper {
+    position: relative;
+    padding: 60px 0;
+    background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('sawah.png') center/cover no-repeat;
+    color: #FFFFFF;
+    margin-top: 40px;
+  }
+  .umkm-wrapper h2 { font-size: 2.4rem; color: #FFFFFF; margin-bottom: 32px; }
+  .umkm-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .umkm-gallery {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .umkm-main-img {
+    width: 100%; height: 180px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  .umkm-sub-imgs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .umkm-sub-imgs img {
+    width: 100%; height: 120px;
+    border-radius: 12px;
+    object-fit: cover;
+  }
+  .umkm-text p { font-size: 1rem; color: rgba(255, 255, 255, 0.9); line-height: 1.6; }
+
+  /* FOOTER */
+  footer{background:var(--forest-dk); color:var(--cream); padding:52px 0 28px;}
+  .footer-grid{display:grid; grid-template-columns:1.3fr 1fr 1fr; gap:36px; padding-bottom:32px; border-bottom:1px solid rgba(242,238,223,.15);}
+  footer h4{color:var(--cream); font-family:'Fraunces',serif; font-size:1.1rem; margin-bottom:12px;}
+  footer p, footer a, footer li{color:rgba(242,238,223,.72); font-size:.9rem;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:8px;}
+  .footer-bottom{padding-top:20px; display:flex; justify-content:space-between; font-size:.78rem; color:rgba(242,238,223,.5);}
+
+  @media (max-width: 880px) {
+    .misi-card, .geo-grid, .kelembagaan-grid, .umkm-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <div class="brand-mark"><img src="logo cibiyuk.png" alt="Logo Desa"></div> Jejak Cibiyuk
+    </a>
+    <nav class="links">
+      <a href="index.html">Beranda</a>
+      <a href="profil.html" class="active">Profil Desa</a>
+      <a href="sarana.html">Sarana &amp; Prasarana</a>
+      <a href="struktur.html">Struktur Desa</a>
+      <a href="peta.html">Peta Hijau</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO HEADER -->
+<section class="hero-header">
+  <div class="wrap">
+    <span class="eyebrow">Profil Desa</span>
+    <h1>Visi, Geografis, dan Kehidupan Sosial Desa</h1>
+    <p>Gambaran umum arah pembangunan, kondisi wilayah, data kependudukan, kelembagaan, dan pemberdayaan ekonomi masyarakat desa.</p>
+  </div>
+</section>
+
+<!-- MAIN CONTENT CONTAINER -->
+<div class="wrap">
+  <!-- VISI CARD -->
+  <div class="visi-card">
+    <h2>Visi Desa Cibiyuk</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit</p>
+  </div>
+
+  <!-- MISI CARD -->
+  <div class="misi-card">
+    <img src="sawah.png" alt="Misi Desa" class="misi-img">
+    <div class="misi-content">
+      <h2>Misi Desa Cibiyuk</h2>
+      <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam</p>
+      <ul class="misi-list">
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14v-4H8l4-4 4 4h-3v4h-2z" transform="rotate(90 12 12)"/></svg>
+          Lorem ipsum dolor sit amet, consectetur
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14v-4H8l4-4 4 4h-3v4h-2z" transform="rotate(90 12 12)"/></svg>
+          Lorem ipsum dolor sit amet, consectetur
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14v-4H8l4-4 4 4h-3v4h-2z" transform="rotate(90 12 12)"/></svg>
+          Lorem ipsum dolor sit amet, consectetur
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- KONDISI GEOGRAFIS -->
+  <div class="geo-section">
+    <h2>Kondisi Geografis</h2>
+    <div class="geo-grid">
+      <img src="sawah.png" alt="Peta Geografis" class="geo-map-img">
+      <div class="geo-text">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit</p>
+        <ul class="geo-list">
+          <li>Luas wilayah:</li>
+          <li>Ketinggian:</li>
+          <li>Jarak ke kecamatan:</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- KELEMBAGAAN DESA -->
+  <div class="kelembagaan-section">
+    <h2>Kelembagaan Desa</h2>
+    <div class="kelembagaan-grid">
+      <div class="kelembagaan-card">
+        <img src="sawah.png" alt="PKK">
+        <div class="kelembagaan-card-body">
+          <h3>PKK</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut</p>
+        </div>
+      </div>
+      <div class="kelembagaan-card">
+        <img src="sawah.png" alt="Karang Taruna">
+        <div class="kelembagaan-card-body">
+          <h3>Karang Taruna</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut</p>
+        </div>
+      </div>
+      <div class="kelembagaan-card">
+        <img src="sawah.png" alt="Ormas Lain">
+        <div class="kelembagaan-card-body">
+          <h3>Ormas Lain</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PEMBERDAYAAN UMKM WITH DARK BACKGROUND OVERLAY -->
+<div class="umkm-wrapper">
+  <div class="wrap">
+    <h2>Pemberdayaan UMKM</h2>
+    <div class="umkm-grid">
+      <div class="umkm-gallery">
+        <img src="sawah.png" alt="UMKM Main" class="umkm-main-img">
+        <div class="umkm-sub-imgs">
+          <img src="sawah.png" alt="UMKM 1">
+          <img src="sawah.png" alt="UMKM 2">
+        </div>
+      </div>
+      <div class="umkm-text">
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h4>Desa Cibiyuk</h4>
+        <p>Kecamatan [Kecamatan], Kabupaten [Kabupaten], Provinsi [Provinsi].<br>Kode Pos [_____]</p>
+      </div>
+      <div>
+        <h4>Tautan Navigasi</h4>
+        <ul>
+          <li><a href="profil.html">Profil Desa</a></li>
+          <li><a href="sarana.html">Sarana &amp; Prasarana</a></li>
+          <li><a href="struktur.html">Struktur Desa</a></li>
+          <li><a href="peta.html">Peta Hijau</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontak</h4>
+        <ul>
+          <li>Telepon: [___________]</li>
+          <li>Email: [nama@desa.id]</li>
+          <li>Jam layanan: Senin–Jumat, 08.00–15.00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Pemerintah Desa Cibiyuk. Semua hak dilindungi.</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
